@@ -54,7 +54,7 @@ It also allows the user to turn on nuclear norm regularization.
     $(TYPEDFIELDS)
 """
 @kwdef struct LoopParameters{A}
-    sweeping::stopcrit = maxiter(20) & convcrit(1.0e-9, (steps, cost) -> abs(cost[end]))
+    sweeping::stopcrit = maxiter(20) & convcrit(1.0e-12, (steps, cost) -> abs(cost[end]))
     one_loop_init::Bool = true
     truncentanglement::TruncationStrategy = trunctol(; rtol = 1.0e-14)
 
@@ -279,7 +279,11 @@ function opt_T(
     ) where {E, S}
     if loop_condition.krylov == false
         ΔW = W - N * psi
-        Δpsi = N \ ΔW
+        # N is nearly singular when the bonds carry superfluous states. Damp the update along
+        # those directions, where rounding errors would otherwise blow up. The solution of
+        # N * psi = W is unaffected, since only the update is regularized.
+        ε = convert(real(E), 1.0e-12) * norm(N, Inf)
+        Δpsi = (N + ε * id(domain(N))) \ ΔW
         new_psi = psi + Δpsi
         res = norm(N * Δpsi - ΔW)
         relative_shift = norm(Δpsi) / norm(psi)
