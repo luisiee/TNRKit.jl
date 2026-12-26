@@ -2,4 +2,9 @@
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 DocumenterCitations = "daee34ce-89f3-4625-b898-19384cb65244"
 DocumenterTools = "35a29f4d-8980-5a13-9543-d66fff28ecb8"
+MatrixAlgebraKit = "6c742aac-3347-4629-af66-fc926824e5e4"
 TNRKit = "7dfc3ef0-df9b-475f-b8e2-b91f34f5d84d"
+TensorKit = "07d1fe3e-3e46-537d-9eac-e9e13d0d4cec"
+
+[sources]
+TNRKit = {path = "/home/lservaes/ugent/project-work/tnr-kit"}
