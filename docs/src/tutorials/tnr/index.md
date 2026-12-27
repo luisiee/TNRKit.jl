@@ -1,6 +1,6 @@
 # [Exploring the TNR Zoo: More Sophisticated TNR Algorithms](@id tnr)
 
-In the [last tutorial](@ref trg), we introduced the Levin-Nave TRG scheme for coarse graining partition functions. Although it is quite accurate for how simple it is, there are a lot of shortcomings. We list two of them: 
+In the [last tutorial](@ref trg), we introduced the Levin-Nave TRG scheme for coarse graining partition functions. Although it is quite accurate for how simple it is, there are two major shortcomings: 
 
 1. A first problem is that the SVD is performed for a single tensor $T$, which is the optimal approximation of $T$, but not of the whole network. Moreover, TRG works with one tensor $T$ and **does not take the environment into account**.
 
@@ -8,7 +8,7 @@ In the [last tutorial](@ref trg), we introduced the Levin-Nave TRG scheme for co
 
 To tackle the first problem, a number of **TRG methods** were created with greater accuracy than TRG. However, these schemes still suffer from the second point raised. We discuss [**bond-weighted TRG (BTRG)**](@ref tnr-btrg) - which retains some singular values on the network bonds, and [**higher order TRG (HOTRG)**](@ref tnr-hotrg) - which combines two neighboring tensors into one.
 
-The second problem is addressed by so called **TNR methods**, which actively remove spurious local entanglement structures through entanglement filtering or full environment truncation. We explore the current state-of-the-art algorithm: [**LoopTNR**](@ref tnr-looptnr).
+The second problem is addressed by so called **TNR methods**, which actively remove spurious local entanglement structures. It achieves this through entanglement filtering or full environment truncation. We explore the current state-of-the-art algorithm: [**LoopTNR**](@ref tnr-looptnr).
 
 ```julia
 using TNRKit
@@ -429,7 +429,7 @@ spectra(LoopTNR, 0.46) # symmetry broken phase, expect 2 nonzero s
 
 **Nuclear norm regularization**
 
-An alternative to entanglement filtering is **nuclear norm regularization (NNR)** [(Homma et al., 2024)](https://doi.org/10.1103/PhysRevResearch.6.043102). Instead of removing internal correlations beforehand, we add a penalty to the cost function:
+An alternative to entanglement filtering is **nuclear norm regularization (NNR)** [homma2024a](@cite). Instead of removing internal correlations beforehand, we add a penalty to the cost function:
 
 ```math
 \mathcal{L}(\{S_i\}) + \xi \sum_i ||S_i||_*

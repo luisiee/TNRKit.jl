@@ -4,7 +4,7 @@
 
 In this tutorial, we provide an introduction to TNRKit by building the simplest TNR scheme, the Levin-Nave **Tensor Renormalization Group (TRG)**. Taking the 2D classical Ising model as an example, we implement the scheme from scratch using TensorKit, and compare to the TNRKit interface. In going through this first example, we assume the reader is familiar with tensor networks, but no prior knowledge about TNR is required as we aim to keep this discussion as beginner-friendly as possible. That said, it is a good idea to read the original paper:
 
-> V. Vanthilt, A. Naravane, C. Meng and A. Ueda, A practical introduction to tensor network renormalization with TNRKit, SciPost Phys. Codebases 77 (2026), [doi:10.21468/SciPostPhysCodeb.77](https://scipost.org/10.21468/SciPostPhysCodeb.77).
+> [V. Vanthilt, A. Naravane, C. Meng and A. Ueda, A practical introduction to tensor network renormalization with TNRKit.jl, SciPost Phys. Codebases 77 (2026)](@cite Vanthilt2026TNRKit).
 
 To keep this tutorial intuitive and simple, we restrict ourselves to the basic functionality of TNRKit. A more in-depth elaboration can be found in the [Advanced](@ref trg-character-expansion) section at the end of this tutorial, the subsequent tutorials, or the [documentation](https://quantumkithub.github.io/TNRKit.jl/stable/).
 
